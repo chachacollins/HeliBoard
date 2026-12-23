@@ -30,6 +30,7 @@ import helium314.keyboard.latin.common.ColorType
 import helium314.keyboard.latin.common.Constants
 import helium314.keyboard.latin.database.ClipboardDao
 import helium314.keyboard.latin.settings.Settings
+import helium314.keyboard.latin.utils.LinkSanitizer
 import helium314.keyboard.latin.utils.ResourceUtils
 import helium314.keyboard.latin.utils.ToolbarKey
 import helium314.keyboard.latin.utils.createToolbarKey
@@ -220,7 +221,12 @@ class ClipboardHistoryView @JvmOverloads constructor(
     override fun onKeyUp(clipId: Long) {
         val clipContent = clipboardHistoryManager.getHistoryEntryContent(clipId)
         if (clipContent?.filename != null) keyboardActionListener.onContent(clipContent.getContentInfo(context))
-        else keyboardActionListener.onTextInput(clipContent?.text)
+        else {
+            val text = clipContent?.text?.let {
+                if (Settings.getValues().mSanitizeLinks) LinkSanitizer.sanitize(it) else it
+            }
+            keyboardActionListener.onTextInput(text)
+        }
         keyboardActionListener.onReleaseKey(KeyCode.NOT_SPECIFIED, false)
         if (Settings.getValues().mAlphaAfterClipHistoryEntry)
             keyboardActionListener.onCodeInput(KeyCode.ALPHA, Constants.NOT_A_COORDINATE, Constants.NOT_A_COORDINATE, false)

@@ -83,6 +83,7 @@ fun PreferencesScreen(
         if (clipboardHistoryEnabled) Settings.PREF_CLIPBOARD_USE_FILES else null,
         if (clipboardHistoryEnabled && prefs.getBoolean(Settings.PREF_CLIPBOARD_USE_FILES, Defaults.PREF_CLIPBOARD_USE_FILES))
             Settings.PREF_CLIPBOARD_FILES_SIZE_LIMIT else null,
+        Settings.PREF_SANITIZE_LINKS,
     )
     SearchSettingsScreen(
         onClickBack = onClickBack,
@@ -208,6 +209,9 @@ fun createPreferencesSettings(context: Context) = listOf(
             },
             range = 1f..1001f,
         ) { ClipboardDao.getInstance(ctx)?.cleanupFiles(ctx.prefs()) }
+    },
+    Setting(context, Settings.PREF_SANITIZE_LINKS, R.string.sanitize_links, R.string.sanitize_links_summary) {
+        SwitchPreference(it, Defaults.PREF_SANITIZE_LINKS)
     },
     Setting(context, Settings.PREF_VIBRATION_DURATION_SETTINGS, R.string.prefs_keypress_vibration_duration_settings) { setting ->
         SliderPreference(

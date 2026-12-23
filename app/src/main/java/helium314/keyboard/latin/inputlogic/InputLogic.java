@@ -65,6 +65,7 @@ import helium314.keyboard.latin.utils.AsyncResultHolder;
 import helium314.keyboard.latin.utils.GestureDataGatheringKt;
 import helium314.keyboard.latin.utils.InputTypeUtils;
 import helium314.keyboard.latin.utils.IntentUtils;
+import helium314.keyboard.latin.utils.LinkSanitizer;
 import helium314.keyboard.latin.utils.Log;
 import helium314.keyboard.latin.utils.BackgroundGatheringCache;
 import helium314.keyboard.latin.utils.RecapitalizeMode;
@@ -2626,6 +2627,9 @@ public final class InputLogic {
         // and use KeyEvent.KEYCODE_PASTE otherwise except for apps that are known to ignore it
         String primaryClip = mLatinIME.getClipboardHistoryManager().getPrimaryClipIfText();
         if (primaryClip != null) {
+            if (Settings.getValues() != null && Settings.getValues().mSanitizeLinks) {
+                primaryClip = LinkSanitizer.sanitize(primaryClip);
+            }
             mConnection.commitText(primaryClip, 1);
             return;
         }

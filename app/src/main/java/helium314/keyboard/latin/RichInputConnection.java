@@ -21,6 +21,7 @@ import helium314.keyboard.keyboard.KeyboardSwitcher;
 import helium314.keyboard.latin.common.ConstantsKt;
 import helium314.keyboard.latin.define.DebugFlags;
 import helium314.keyboard.latin.settings.Settings;
+import helium314.keyboard.latin.utils.LinkSanitizer;
 import helium314.keyboard.latin.utils.Log;
 import android.view.KeyEvent;
 import android.view.inputmethod.CompletionInfo;
@@ -828,6 +829,12 @@ public final class RichInputConnection implements PrivateCommandPerformer {
             text = et.text;
         }
         if (text == null || text.length() == 0) return;
+        if (Settings.getValues() != null && Settings.getValues().mSanitizeLinks) {
+            String sanitized = LinkSanitizer.sanitize(text.toString());
+            if (!sanitized.contentEquals(text)) {
+                text = sanitized;
+            }
+        }
         final ClipboardManager cm = (ClipboardManager) mParent.getSystemService(Context.CLIPBOARD_SERVICE);
         cm.setPrimaryClip(ClipData.newPlainText("copied text", text));
         if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2) {
