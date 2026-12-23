@@ -1,0 +1,4 @@
+* add optional link sanitization (enabled by default) to strip tracking parameters, path refs, and redirect wrappers when copying or pasting
+* strip rotating Instagram share-tracking parameters on content and profile links using a query parameter allowlist
+* skip link sanitization on sensitive clipboard items
+* sanitize clipboard suggestion and history preview text to match pasted output
